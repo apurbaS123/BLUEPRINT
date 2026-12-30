@@ -35,6 +35,12 @@ export function Footer() {
         <p>© {new Date().getFullYear()} {BRAND.name}</p>
         <a href="#main" className="hover:text-snow">Back to top ↑</a>
       </div>
+      <svg aria-hidden="true" viewBox="0 0 1000 156" className="block w-full select-none text-snow/[0.08]">
+        <text x="10" y="121" textLength="972" lengthAdjust="spacingAndGlyphs" fill="currentColor"
+          fontSize="152" fontWeight="600" letterSpacing="-0.046em">
+          {BRAND.name.toLowerCase()}
+        </text>
+      </svg>
     </footer>
   )
 }

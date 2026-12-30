@@ -42,23 +42,16 @@
   --shadow-inset: inset 0 0 0 1px rgb(17 17 16 / 0.1);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-fast: 160ms;
   --duration-base: 320ms;
   --duration-slow: 580ms;
-  --duration-drift: 28s;
 
   --animate-rise: rise var(--duration-slow) var(--ease-out-soft) both;
-  --animate-drift: drift var(--duration-drift) var(--ease-in-out-soft) infinite alternate;
   --animate-shimmer: shimmer 1.4s linear infinite;
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(0.35em); }
     to { opacity: 1; transform: none; }
-  }
-  @keyframes drift {
-    from { transform: scale(1.02); }
-    to { transform: scale(1.08) translate3d(-1%, -0.6%, 0); }
   }
   @keyframes shimmer {
     from { background-position: -200% 0; }

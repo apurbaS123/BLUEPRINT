@@ -1,8 +1,7 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { ArrowLink, ButtonLink, IconButton } from '../components/Button'
+import { ArrowLink, ButtonLink } from '../components/Button'
 import { Label } from '../components/Label'
 import { PackageCard } from '../components/PackageCard'
 import { Photo } from '../components/Photo'
@@ -10,28 +9,18 @@ import { Reveal } from '../components/Reveal'
 import { BRAND, PACKAGES, PROJECTS } from '../content'
 
 function Hero() {
-  const [index, setIndex] = useState(0)
-  const project = PROJECTS[index]
   return (
-    <section aria-label="Featured interiors" className="on-dark relative isolate flex min-h-[max(34rem,91svh)] flex-col justify-end overflow-hidden bg-night text-snow">
-      <Photo name={project.cover} eager sizes="(orientation: portrait) 170svh, 100vw" className="absolute inset-0 -z-20" imgClassName={project.slug === 'mirza' ? 'animate-drift object-[32%_center] md:object-center' : 'animate-drift'} />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(12_14_8/0.55),transparent_26%,transparent_32%,rgb(12_14_8/0.38)_58%,rgb(12_14_8/0.8))]" />
-      <div className="container-page pb-7 md:pb-10">
-        <p className="text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.18em]">{BRAND.tagline}</p>
-        <h1 className="mt-4 text-[11.8vw] md:text-[clamp(2.2rem,10vw,10rem)] leading-[1] font-medium tracking-[-0.065em]">
-          BLUEPRINT <span className="font-serif font-normal italic tracking-[-0.05em]">studio</span>
-        </h1>
-        <ButtonLink to="/portfolio" variant="light" icon className="mt-7">Explore portfolio</ButtonLink>
-        <div className="mt-12 flex items-center justify-between gap-4 border-t border-snow/40 pt-5 md:mt-16">
-          <div className="flex items-center gap-5" aria-live="polite">
-            <span className="hidden text-sm tabular-nums sm:block">0{index + 1} / 0{PROJECTS.length}</span>
-            <ArrowLink tone="light" to={`/portfolio/${project.slug}`}>{project.name}</ArrowLink>
-          </div>
-          <div className="flex gap-2">
-            <IconButton tone="light" aria-label="Previous project" onClick={() => setIndex((index + PROJECTS.length - 1) % PROJECTS.length)}><ArrowLeft size={18} /></IconButton>
-            <IconButton tone="light" aria-label="Next project" onClick={() => setIndex((index + 1) % PROJECTS.length)}><ArrowRight size={18} /></IconButton>
-          </div>
+    <section aria-label="Bhangagarh Homestay" className="on-dark relative isolate flex min-h-[max(34rem,91svh)] flex-col justify-end overflow-hidden bg-night text-snow">
+      <Photo name="stay-reception" eager sizes="max(182svh, 100vw)" className="absolute inset-0 -z-20" imgClassName="object-[36%_center] md:object-center" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(12_10_7/0.55),transparent_25%,transparent_55%,rgb(12_10_7/0.75))]" />
+      <div className="container-page flex flex-col-reverse items-start gap-6 pb-6 lg:flex-row lg:items-end lg:justify-between lg:pb-9">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.18em]">{BRAND.tagline}</p>
+          <h1 className="mt-3 text-[11.8vw] leading-[0.95] font-medium tracking-[-0.065em] lg:text-[min(9vw,9rem)]">
+            BLUEPRINT <span className="font-serif font-normal italic tracking-[-0.05em]">studio</span>
+          </h1>
         </div>
+        <ButtonLink to="/portfolio" variant="light" icon className="lg:mb-[0.8vw]">Explore portfolio</ButtonLink>
       </div>
     </section>
   )

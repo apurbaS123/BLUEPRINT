@@ -12,7 +12,7 @@ Run `bun run typecheck` for the TypeScript checks and `bun run build` for a prod
 
 - `src/portfolio.ts` contains the project order, room filters, image descriptions, palette colours and view sequences.
 - `public/images` contains a full WebP image and an 800-pixel version ending in `-sm.webp` for each view. Keep the exported dimensions in `IMAGE_SIZES` in `src/portfolio.ts` in sync with these files.
-- The first view of a room appears on its card. Each collection has a separate cover for the homepage carousel.
+- The first view of a room appears on its card. The homepage features the Bhangagarh Homestay reception.
 - Keep original documents outside the public directory. Only the interior renders belong in the public image set.
 
 ## Consultations
